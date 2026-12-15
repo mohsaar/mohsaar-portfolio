@@ -9,3 +9,53 @@ Personal portfolio highlighting my work across **Offensive Web Security** and **
 - **Stack (`Tools of the trade`):** Interactive breakdown across _Offensive Security_, _Backend & Data_, and _Frontend & Tools_.
 - **Selected Projects:** Featuring projects such as _Vulnerability-Vault_, _my-bounty-notes_, _GallCare_, _Jawhara E-Commerce Platform_, _Employee Management & Payroll System_, and a _Custom Python Compiler_.
 - **Contact:** Direct channel to reach out for security assessments or full-stack work.
+
+## Tech Stack
+
+- Next.js 16 App Router and React 19
+- TypeScript
+- Framer Motion
+- Tailwind CSS 4 and custom global CSS
+- `v0-cms` for local portfolio content
+- Web3Forms for contact submissions
+- Vercel Web Analytics in production
+
+## Local Development
+
+Requirements: Node.js 20.9 or newer and npm.
+
+```powershell
+npm ci
+Copy-Item .env.example .env.local
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). Portfolio content is stored in `.v0-cms/portfolio/mohamed-hassan.md`.
+
+The contact form reads `NEXT_PUBLIC_WEB3FORMS_KEY` and currently has a public Web3Forms-key fallback. You can override it in `.env.local`:
+
+```dotenv
+NEXT_PUBLIC_WEB3FORMS_KEY=your_web3forms_access_key
+```
+
+`NEXT_PUBLIC_` values are included in browser JavaScript. Only use a Web3Forms key intended for public client-side forms here; never put privileged credentials in this variable. `.env.local` is ignored by Git.
+
+## Checks and Production Build
+
+```powershell
+npm run typecheck
+npm run build
+npm run start
+```
+
+The production build uses Next.js's default `.next` output. TypeScript build errors are not ignored. There is no separate lint script configured.
+
+## Deploy to Vercel
+
+1. Push the repository to GitHub.
+2. In Vercel, choose **Add New → Project** and import the repository.
+3. Keep the detected Next.js framework settings and default build/output settings. The build command is `npm run build`; do not set a static output directory.
+4. Add `NEXT_PUBLIC_WEB3FORMS_KEY` in the project's Environment Variables for the environments you use. This overrides the fallback. Because it is a `NEXT_PUBLIC_` variable, it is public in the client bundle.
+5. Deploy. Vercel will build pull requests as previews and deploy pushes to the production branch automatically.
+
+Netlify can also deploy Next.js projects through its Next.js adapter; leave the publish directory to the adapter rather than setting a static export directory.

@@ -253,7 +253,7 @@ function Hero({ data }: { data: PortfolioData }) {
       <motion.p className="hero-copy" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>{data.tagline}</motion.p>
       <motion.div className="hero-ctas" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}><a className="button-primary" href="#projects">View Projects <ArrowDownRight size={16} /></a><a className="button-secondary" href="#contact">Contact Me <ArrowUpRight size={15} /></a><a className="button-download" href="/Mohamed_Hassan_CV.pdf" download="Mohamed_Hassan_CV.pdf" onClick={downloadCv}><Download size={15} /> Download CV</a></motion.div>
       <p className="cv-notice" role="status" aria-live="polite">{cvNotice}</p>
-      <motion.div className="hero-socials" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }}><span className="social-caption">FIND ME ON</span>{getSocials(data.linkedin).map(({ name, href, icon: Icon }) => <a key={name} href={href} target="_blank" rel="noreferrer" aria-label={name} className="social-icon"><Icon size={16} /></a>)}</motion.div>
+      <motion.div className="hero-socials" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }}><span className="social-caption">FIND ME ON</span>{getSocials(data.linkedin).map(({ name, href, icon: Icon }) => <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={name} className="social-icon"><Icon size={16} /></a>)}</motion.div>
     </div><a href="#about" className="scroll-cue"><span>SCROLL TO EXPLORE</span><ChevronDown size={14} /></a><HeroCoreVisual activeMode={activeRole} onModeChange={selectRole} onCategorySelectionChange={setRadarCategorySelected} onInteractionStart={() => setRolePreviewing(true)} onInteractionEnd={() => setRolePreviewing(false)} /></motion.section>
 }
 
@@ -449,19 +449,19 @@ function Achievements({ data }: { data: PortfolioData }) {
 function ContactSection({ data }: { data: PortfolioData }) {
   const [copied, setCopied] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submissionState, setSubmissionState] = useState<'success' | 'error' | 'unconfigured' | null>(null)
+  const [submissionState, setSubmissionState] = useState<'success' | 'error' | 'invalid' | null>(null)
   const copyEmail = async () => { try { await navigator.clipboard.writeText(data.email); setCopied(true); window.setTimeout(() => setCopied(false), 1800) } catch { window.location.href = `mailto:${data.email}` } }
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const formElement = event.currentTarget
     const form = new FormData(formElement)
-    const name = String(form.get('name') ?? '')
-    const email = String(form.get('email') ?? '')
-    const message = String(form.get('message') ?? '')
+    const name = String(form.get('name') ?? '').trim()
+    const email = String(form.get('email') ?? '').trim()
+    const message = String(form.get('message') ?? '').trim()
     setSubmissionState(null)
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim()
-    if (!accessKey) {
-      setSubmissionState('unconfigured')
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '203ee094-906d-4a3b-81a0-144be3279e30'
+    if (!name || name.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || !message || message.length > 3000) {
+      setSubmissionState('invalid')
       return
     }
     setIsSubmitting(true)
@@ -469,7 +469,14 @@ function ContactSection({ data }: { data: PortfolioData }) {
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name, email, message, access_key: accessKey }),
+        body: JSON.stringify({
+          access_key: accessKey,
+          name,
+          email,
+          message,
+          subject: 'New portfolio contact form submission',
+          from_name: name,
+        }),
       })
       const data = await response.json()
       if (!response.ok || data.success !== true) throw new Error('Submission failed')
@@ -508,9 +515,9 @@ function ContactSection({ data }: { data: PortfolioData }) {
               {!isSubmitting && <ArrowUpRight size={16} />}
             </button>
             {submissionState === 'success' && <p className="form-feedback form-feedback-success" role="status">Message sent successfully! I&apos;ll contact you within 24h.</p>}
-            {submissionState === 'unconfigured' && (
+            {submissionState === 'invalid' && (
               <div className="form-feedback form-feedback-error" role="alert">
-                <p>The contact form is not configured yet. Please email me directly.</p>
+                <p>Please enter a valid name, email address, and message.</p>
                 <button type="button" onClick={copyEmail}>{copied ? 'Email copied' : `Copy ${data.email}`}</button>
               </div>
             )}
@@ -537,5 +544,5 @@ export default function Portfolio({ data }: { data: PortfolioData }) {
     sections.forEach(({ id }) => { const element = document.getElementById(id); if (!element) return; const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) setActive(id) }, { rootMargin: '-35% 0px -55% 0px' }); observer.observe(element); observers.push(observer) })
     return () => observers.forEach((observer) => observer.disconnect())
   }, [])
-  return <main className="portfolio-root" id="top"><AmbientBinaryLayer /><motion.div className="reading-progress" style={{ scaleX: progress }} /><Navigation active={active} onNavigate={setActive} /><Hero data={data} /><About data={data} /><Experience data={data} /><Skills data={data} /><Projects data={data} /><Services data={data} /><Achievements data={data} /><ContactSection data={data} /><footer className="site-footer"><a className="footer-brand" href="#top"><span className="wordmark-icon"><Terminal size={15} /></span> mohsaar<span>.</span></a><span className="footer-credit">CRAFTED WITH CURIOSITY <span>·</span> © 2026 MOHAMED HASSAN</span><div className="footer-socials">{getSocials(data.linkedin).map(({ name, href, icon: Icon }) => <a key={name} href={href} target="_blank" rel="noreferrer" aria-label={name}><Icon size={15} /></a>)}</div></footer></main>
+  return <main className="portfolio-root" id="top"><AmbientBinaryLayer /><motion.div className="reading-progress" style={{ scaleX: progress }} /><Navigation active={active} onNavigate={setActive} /><Hero data={data} /><About data={data} /><Experience data={data} /><Skills data={data} /><Projects data={data} /><Services data={data} /><Achievements data={data} /><ContactSection data={data} /><footer className="site-footer"><a className="footer-brand" href="#top"><span className="wordmark-icon"><Terminal size={15} /></span> mohsaar<span>.</span></a><span className="footer-credit">CRAFTED WITH CURIOSITY <span>·</span> © 2026 MOHAMED HASSAN</span><div className="footer-socials">{getSocials(data.linkedin).map(({ name, href, icon: Icon }) => <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={name}><Icon size={15} /></a>)}</div></footer></main>
 }
