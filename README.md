@@ -2,13 +2,34 @@
 
 Personal portfolio highlighting my work across **Offensive Web Security** and **Full-Stack Web Development**, including security labs, tooling notes, and full-stack applications.
 
+🔗 **Live Deployment:** [https://mohsaar-portfolio-mocha.vercel.app](https://mohsaar-portfolio-mocha.vercel.app)
+
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+
+---
+
+## Preview
+
+### Intro / Initialization Screen
+![0x01 init 0xmohsaar intro screen](public/kickname.png)
+
+### Hero & Navigation Header
+![Mohamed Hassan portfolio header and hero section](public/header.png)
+
+---
+
 ## What’s Inside
 
 - **About & Credentials:** Background in Computer Science (Mansoura University), certifications (CompTIA Security+, Network+, A+, eJPT), and NTI Fortinet training.
 - **Experience:** Bug bounty hunting & vulnerability research alongside full-stack development experience.
-- **Stack (`Tools of the trade`):** Interactive breakdown across _Offensive Security_, _Backend & Data_, and _Frontend & Tools_.
-- **Selected Projects:** Featuring projects such as _Vulnerability-Vault_, _my-bounty-notes_, _GallCare_, _Jawhara E-Commerce Platform_, _Employee Management & Payroll System_, and a _Custom Python Compiler_.
+- **Stack (`Tools of the trade`):** Interactive breakdown across *Offensive Security*, *Backend & Data*, and *Frontend & Tools*.
+- **Selected Projects:** Featuring projects such as *Vulnerability-Vault*, *my-bounty-notes*, *GallCare*, *Jawhara E-Commerce Platform*, *Employee Management & Payroll System*, and a *Custom Python Compiler*.
 - **Contact:** Direct channel to reach out for security assessments or full-stack work.
+
+---
 
 ## Tech Stack
 
@@ -19,6 +40,8 @@ Personal portfolio highlighting my work across **Offensive Web Security** and **
 - `v0-cms` for local portfolio content
 - Web3Forms for contact submissions
 - Vercel Web Analytics in production
+
+---
 
 ## Local Development
 
@@ -40,6 +63,8 @@ NEXT_PUBLIC_WEB3FORMS_KEY=your_web3forms_access_key
 
 `NEXT_PUBLIC_` values are included in browser JavaScript. Only use a Web3Forms key intended for public client-side forms here; never put privileged credentials in this variable. `.env.local` is ignored by Git.
 
+---
+
 ## Checks and Production Build
 
 ```powershell
@@ -50,6 +75,8 @@ npm run start
 
 The production build uses Next.js's default `.next` output. TypeScript build errors are not ignored. There is no separate lint script configured.
 
+---
+
 ## Deploy to Vercel
 
 1. Push the repository to GitHub.
@@ -59,3 +86,18 @@ The production build uses Next.js's default `.next` output. TypeScript build err
 5. Deploy. Vercel will build pull requests as previews and deploy pushes to the production branch automatically.
 
 Netlify can also deploy Next.js projects through its Next.js adapter; leave the publish directory to the adapter rather than setting a static export directory.
+
+---
+
+## Links
+
+* **Live Site:** [https://mohsaar-portfolio-mocha.vercel.app](https://mohsaar-portfolio-mocha.vercel.app)
+* **GitHub:** [https://github.com/mohsaar](https://github.com/mohsaar)
+* **X:** [https://x.com/0xmohsaar](https://x.com/0xmohsaar)
+* **Medium:** [https://medium.com/@0xmohsaar](https://medium.com/@0xmohsaar)
+
+---
+
+## License
+
+This project is open-source and available under the [MIT License](LICENSE).
