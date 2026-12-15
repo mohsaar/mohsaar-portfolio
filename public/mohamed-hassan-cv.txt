@@ -1,0 +1,28 @@
+MOHAMED HASSAN | 0xmohsaar
+Cyber Security Engineer | Bug Bounty Hunter | Full-Stack Developer
+
+PROFILE
+Computer Science graduate from Mansoura University with a strong dual background in offensive web security and full-stack software engineering. Passionate about bug bounty hunting, vulnerability research, reverse engineering, and building clean, secure web applications.
+
+EDUCATION
+Bachelor's Degree in Computer Science — Faculty of Computers and Information, Mansoura University
+Graduated July 2026
+Built a custom Python compiler with a DFA lexical analyzer and recursive-descent parser; earned a faculty certificate of excellence for an Assembly language project.
+
+EXPERIENCE
+Bug Bounty Hunter & Security Researcher — Independent (Bugcrowd, HackerOne, Intigriti, YesWeHack)
+Discovered and responsibly disclosed web vulnerabilities across real-world enterprise targets; documented methodologies and SQL injection/web exploitation research.
+
+Cybersecurity Intern (Fortinet Track) — National Telecommunication Institute (NTI)
+Hands-on training in network security, firewall configuration, threat analysis, and enterprise defense mechanisms.
+
+SKILLS
+Web AppSec: Web penetration testing, bug bounty, OWASP Top 10, SQL injection, XSS, IDOR, authentication bypass, Burp Suite Pro, Nmap, ffuf, Nuclei, Subfinder, Kali Linux.
+Backend: PHP, Laravel, Node.js, Python, C#, C++, Assembly, MySQL, PostgreSQL, Redis, MongoDB, REST APIs.
+Frontend & Tools: React, Next.js, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Bootstrap, Docker, Git, Linux (WSL2).
+
+CERTIFICATIONS
+CompTIA Security+ | CompTIA Network+ | CompTIA A+ | eJPT | NTI Fortinet Security Certification
+
+PROJECTS
+Vulnerability-Vault | my-bounty-notes | GallCare | Jawhara E-Commerce Platform | Employee Management & Payroll System | Custom Python Compiler
